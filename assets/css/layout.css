@@ -1,0 +1,363 @@
+/* ============================================================
+   SwiftDrop — Layout : Sidebar gauche + Topbar
+   ============================================================ */
+
+:root {
+  --sdl-w:       240px;   /* largeur sidebar desktop */
+  --sdl-w-col:    64px;   /* largeur sidebar réduite (icônes seules) */
+  --topbar-h:     60px;
+  --or:         #F45B1A;
+  --ord:        #D44A10;
+  --orl:        #FFF2EC;
+  --orm:        #FFD6C0;
+  --dk:         #0F0F0F;
+  --tx:         #1A1A1A;
+  --mu:         #6B6B6B;
+  --bd:         #E8E8E8;
+  --bg:         #FAFAF8;
+  --wh:         #FFFFFF;
+  --gn:         #1DB954;
+  --rd:         #E53935;
+  --fd:         'Fraunces', Georgia, serif;
+  --fb:         'Cabinet Grotesk', system-ui, sans-serif;
+}
+
+/* ── Sidebar gauche ───────────────────────────────────────── */
+.sd-sidebar-left {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sdl-w);
+  background: var(--wh);
+  border-right: 1px solid var(--bd);
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+  transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.sd-sidebar-left::-webkit-scrollbar { width: 3px; }
+.sd-sidebar-left::-webkit-scrollbar-thumb { background: var(--orm); border-radius: 4px; }
+
+/* Logo */
+.sdl-logo {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--bd);
+  flex-shrink: 0;
+}
+.sdl-brand {
+  font-family: var(--fd);
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--dk);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sdl-brand span { color: var(--or); }
+.sdl-brand:hover { text-decoration: none; color: var(--dk); }
+.sdl-close {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--mu);
+  font-size: 18px;
+  padding: 4px;
+  border-radius: 8px;
+  line-height: 1;
+}
+
+/* Profil mini */
+.sdl-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--bd);
+  flex-shrink: 0;
+}
+.sdl-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--or);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.sdl-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.sdl-profile-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sdl-profile-role {
+  font-size: 11px;
+  color: var(--mu);
+  margin-top: 1px;
+}
+
+/* Navigation */
+.sdl-nav {
+  flex: 1;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sdl-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mu);
+  text-decoration: none;
+  transition: all 0.18s;
+  white-space: nowrap;
+  position: relative;
+}
+.sdl-link i {
+  font-size: 17px;
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+}
+.sdl-link:hover {
+  background: var(--orl);
+  color: var(--or);
+  text-decoration: none;
+}
+.sdl-link.active {
+  background: var(--orl);
+  color: var(--or);
+  font-weight: 700;
+}
+.sdl-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px; bottom: 8px;
+  width: 3px;
+  background: var(--or);
+  border-radius: 0 3px 3px 0;
+}
+
+/* Badge compteur notifications */
+.sdl-badge {
+  margin-left: auto;
+  background: var(--or);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 20px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Séparateur */
+.sdl-sep {
+  height: 1px;
+  background: var(--bd);
+  margin: 8px 12px;
+}
+
+/* Footer déconnexion */
+.sdl-footer {
+  padding: 10px;
+  border-top: 1px solid var(--bd);
+  flex-shrink: 0;
+}
+.sdl-logout {
+  color: var(--rd) !important;
+}
+.sdl-logout:hover { background: #ffebee !important; color: var(--rd) !important; }
+
+/* Overlay mobile */
+.sdl-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 199;
+}
+
+/* ── Topbar ───────────────────────────────────────────────── */
+.sd-topbar {
+  position: sticky;
+  top: 0;
+  height: var(--topbar-h);
+  background: var(--wh);
+  border-bottom: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  z-index: 100;
+  flex-shrink: 0;
+}
+.sdl-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.sdl-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--tx);
+  border-radius: 2px;
+}
+.sd-topbar-title {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sd-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.sd-topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 10px;
+  background: var(--or);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s;
+}
+.sd-topbar-btn:hover { background: var(--ord); color: #fff; text-decoration: none; }
+.sd-topbar-icon {
+  position: relative;
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mu);
+  font-size: 18px;
+  text-decoration: none;
+  transition: all .2s;
+}
+.sd-topbar-icon:hover { background: var(--orl); color: var(--or); }
+.sd-topbar-dot {
+  position: absolute;
+  top: 7px; right: 7px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--or);
+  border: 2px solid #fff;
+}
+.sd-topbar-avatar {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--or);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.sd-topbar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Layout principal ─────────────────────────────────────── */
+.sd-layout-wrap {
+  margin-left: var(--sdl-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.sd-layout-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.sd-main-content {
+  flex: 1;
+  padding: 28px 32px;
+  min-width: 0;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .sd-main-content { padding: 20px; }
+}
+
+@media (max-width: 768px) {
+  /* Sidebar masquée par défaut sur mobile */
+  .sd-sidebar-left {
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+  .sd-sidebar-left.open {
+    transform: translateX(0);
+    box-shadow: 8px 0 32px rgba(0,0,0,.15);
+  }
+  .sdl-close { display: flex; }
+  .sdl-overlay.open { display: block; }
+
+  /* Layout sans marge gauche */
+  .sd-layout-wrap { margin-left: 0; }
+
+  /* Topbar : afficher hamburger */
+  .sdl-hamburger { display: flex; }
+
+  /* Contenu */
+  .sd-main-content { padding: 16px; }
+}
+
+@media (max-width: 480px) {
+  .sd-main-content { padding: 12px; }
+}
+
+/* ── Footer après sidebar ────────────────────────────────────
+   Le footer est en dehors du sd-layout-wrap, mais doit s'aligner
+   avec le contenu quand la sidebar est présente.
+   On utilise body.has-sidebar pour cibler uniquement les pages connectées.
+   ──────────────────────────────────────────────────────────── */
+body.has-sidebar .sd-footer {
+  margin-left: var(--sdl-w);
+  transition: margin-left 0.28s cubic-bezier(.4,0,.2,1);
+}
+
+@media (max-width: 768px) {
+  body.has-sidebar .sd-footer {
+    margin-left: 0;
+  }
+}
