@@ -52,21 +52,9 @@ CREATE TABLE `commandes` (
   `operateur_paiement` enum('MTN MoMo','Moov Money','Celtiis Cash') DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
 
---
--- Déchargement des données de la table `commandes`
---
 
-INSERT INTO `commandes` (`id`, `reference`, `client_id`, `livreur_id`, `lieu_enlevement`, `repere_enlevement`, `tel_enlevement`, `lieu_livraison`, `repere_livraison`, `tel_destinataire`, `photo_colis`, `description_colis`, `heure_nuit`, `supplement_nuit`, `nb_articles`, `type_service`, `montant`, `commission`, `statut`, `code_validation`, `paiement_statut`, `operateur_paiement`, `created_at`, `updated_at`) VALUES
-(1, 'PAK-2026-1007', 10, 6, 'Grande marcher', 'à coté de la mosquée', '0144270370', 'zongo', 'En face l\'école primaire public', '0159542624', '0', 'Médicament', 0, 0.00, 2, 'classique', 2000.00, 400.00, 'annulee', '6080', 'rembourse', 'MTN MoMo', '2026-03-19 08:26:29', '2026-03-19 09:50:58'),
-(2, 'PAK-2026-2206', 10, 7, 'Grande marcher', 'wansirou', '0144270370', 'zongo', 'ganou', '0159542624', '0', 'document', 0, 0.00, 8, 'transporteur', 1000.00, 200.00, 'en_cours', '1223', 'bloque', 'Moov Money', '2026-03-22 09:35:04', '2026-03-23 08:55:59'),
-(3, 'PAK-2026-2489', 10, 7, 'tian', 'auto gars', '0144270370', 'koroborou', 'En face l\'école primaire public', '0111111111', NULL, 'sac de riz', 0, 0.00, 2, 'classique', 2000.00, 400.00, 'livree', '5005', 'libere', 'Moov Money', '2026-03-23 09:02:59', '2026-03-23 09:21:49'),
-(4, 'PAK-2026-7004', 10, 7, 'tourou', 'auto gars', '0144270370', 'zongo', 'En face l\'école primaire public', '0122222222', '0', 'Médicament', 0, 0.00, 3, 'classique', 3000.00, 600.00, 'acceptee', '1211', 'bloque', 'Moov Money', '2026-03-23 09:44:23', '2026-03-23 09:45:37');
-
--- --------------------------------------------------------
-
---
 -- Structure de la table `litiges`
 --
 
@@ -80,16 +68,7 @@ CREATE TABLE `litiges` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Déchargement des données de la table `litiges`
---
 
-INSERT INTO `litiges` (`id`, `commande_id`, `declare_par`, `motif`, `statut`, `resolution`, `created_at`) VALUES
-(1, 1, 10, '[mauvais_lieu] le livreur n\'a pas le colis à l\'endroit prévu', 'resolu', '', '2026-03-19 09:48:53');
-
--- --------------------------------------------------------
-
---
 -- Structure de la table `livreurs`
 --
 
@@ -118,13 +97,7 @@ CREATE TABLE `livreurs` (
 -- Déchargement des données de la table `livreurs`
 --
 
-INSERT INTO `livreurs` (`id`, `user_id`, `npi`, `cip_photo`, `cip_expiration`, `permis_photo`, `numero_plaque`, `type_vehicule`, `quartier`, `gps_lat`, `gps_lng`, `gps_updated_at`, `note_moyenne`, `nb_courses`, `solde`, `disponible`, `validation`, `created_at`) VALUES
-(1, 6, '89252624', 'cip_1773824857_352.jpg', NULL, 'permis_1773824857_588.jpg', 'CH 5555', 'Moto', NULL, 9.35154206, 2.63483500, '2026-03-19 11:49:13', 5.00, 1, 1600.00, 1, 'valide', '2026-03-18 09:07:38'),
-(2, 7, '89252625', 'cip_1773827038_187.jpg', '2030-05-02', 'permis_1773827038_183.jpg', 'CH 5556', 'Voiture', 'Ganou', NULL, NULL, NULL, 5.00, 1, 1600.00, 0, 'valide', '2026-03-18 09:43:59');
 
--- --------------------------------------------------------
-
---
 -- Structure de la table `messages`
 --
 
@@ -141,12 +114,7 @@ CREATE TABLE `messages` (
 -- Déchargement des données de la table `messages`
 --
 
-INSERT INTO `messages` (`id`, `commande_id`, `expediteur_id`, `contenu`, `lu`, `created_at`) VALUES
-(1, 1, 10, 'bonjour', 1, '2026-03-19 08:37:23'),
-(2, 1, 10, 'cc', 1, '2026-03-19 09:04:17'),
-(3, 2, 10, 'je ne voix pas', 1, '2026-03-23 09:10:29');
 
--- --------------------------------------------------------
 
 --
 -- Structure de la table `notations`
@@ -182,16 +150,7 @@ CREATE TABLE `notifications` (
 -- Déchargement des données de la table `notifications`
 --
 
-INSERT INTO `notifications` (`id`, `user_id`, `titre`, `message`, `type`, `lu`, `created_at`) VALUES
-(1, 6, 'Nouvelle mission', 'Nouvelle mission #PAK-2026-1007 : Grande marcher → zongo', 'info', 1, '2026-03-19 08:37:09'),
-(2, 10, 'Livraison confirmée', 'Votre colis #PAK-2026-1007 a été livré. Merci !', 'succes', 1, '2026-03-19 09:24:50'),
-(3, 8, 'Nouveau litige', 'Litige déclaré sur commande #PAK-2026-1007 par mouba', 'alerte', 0, '2026-03-19 09:48:53'),
-(4, 7, 'Mission assignée', 'Mission assignée par admin : PAK-2026-2206 — Grande marcher → zongo', 'info', 1, '2026-03-23 08:53:15'),
-(5, 7, 'Mission assignée', 'Mission assignée par admin : PAK-2026-2489 — tian → koroborou', 'info', 1, '2026-03-23 09:14:09'),
-(6, 10, 'Livraison confirmée', 'Votre colis #PAK-2026-2489 a été livré. Merci !', 'succes', 1, '2026-03-23 09:21:51'),
-(7, 7, 'Nouvelle mission', 'Nouvelle mission #PAK-2026-7004 : tourou → zongo', 'info', 1, '2026-03-23 09:45:37');
-
--- --------------------------------------------------------
+---------
 
 --
 -- Structure de la table `users`
@@ -214,22 +173,8 @@ CREATE TABLE `users` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Déchargement des données de la table `users`
---
 
-INSERT INTO `users` (`id`, `nom`, `email`, `telephone`, `mot_de_passe`, `role`, `type_client`, `numero_momo`, `photo`, `statut`, `otp_code`, `otp_expires_at`, `telephone_verifie`, `created_at`) VALUES
-(6, 'koto soule', 'soule@gmail.com', '0159542625', '$2y$10$6MkVRhoEh7fAxbDL35qB8ecrgxZrQehEpmWpDn7qoGYgED43WaRJ2', 'livreur', 'Particulier', '59 54 2624', 'livreur_1773825528_735.jpg', 'actif', NULL, NULL, 1, '2026-03-18 09:07:37'),
-(7, 'sabi kadri', 'kadri@gmail.com', '0159542626', '$2y$10$4/PFY8aV4phfKkf7HcuK8OiRrjTkKmUiaD7NdRKaffz3uNgKzgEgq', 'livreur', 'Particulier', '59 54 2624', 'default.png', 'actif', NULL, NULL, 1, '2026-03-18 09:43:58'),
-(8, 'KOTO Rafiou', 'raf58sakakoto@gmail.com', '0159542624', '$2y$10$zUWjUZAlDRRj5rR.pa7LneAIfVr8tdPq663o2GCgrzkYWEzHu6SXG', 'admin', 'Autre', '59 54 2624', 'default.png', 'actif', NULL, NULL, 1, '2026-03-18 11:28:31'),
-(10, 'mouba', 'nouba@gmail.com', '0144270370', '$2y$10$GqYJ6h0AtamsJouPa2JPf.kz81w20XT8BQbFO9TRwh6rBwZcC9whG', 'client', 'Restaurateur', '59 54 2624', 'default.png', 'actif', NULL, NULL, 1, '2026-03-18 12:06:14');
 
---
--- Index pour les tables déchargées
---
-
---
--- Index pour la table `commandes`
 --
 ALTER TABLE `commandes`
   ADD PRIMARY KEY (`id`),
